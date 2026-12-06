@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T18:10:00Z",
+  "title": "Design System: Ciberspring Insights",
+  "extensions": {
+    "colorMeta": {
+      "navy-950": {
+        "role": "neutral",
+        "displayName": "Abyss Navy",
+        "canonical": "oklch(14.2% 0.026 251.3)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      },
+      "navy-900": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "canonical": "oklch(16.7% 0.034 255.2)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      },
+      "navy-850": {
+        "role": "neutral",
+        "displayName": "Deep Navy",
+        "canonical": "oklch(20% 0.049 248.4)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      },
+      "navy-800": {
+        "role": "neutral",
+        "displayName": "Harbor Navy",
+        "canonical": "oklch(24.8% 0.061 250.8)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      },
+      "navy-700": {
+        "role": "neutral",
+        "displayName": "Lit Navy",
+        "canonical": "oklch(32.6% 0.086 249.3)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(59% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(100% 0 0)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Mist Text",
+        "canonical": "oklch(94.7% 0.013 241)",
+        "tonalRamp": [
+          "oklch(15% 0.002 241.0)",
+          "oklch(26% 0.006 241.0)",
+          "oklch(37% 0.009 241.0)",
+          "oklch(48% 0.013 241.0)",
+          "oklch(59% 0.013 241.0)",
+          "oklch(70% 0.013 241.0)",
+          "oklch(82% 0.008 241.0)",
+          "oklch(94% 0.003 241.0)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Fog Text",
+        "canonical": "oklch(80.5% 0.041 242.5)",
+        "tonalRamp": [
+          "oklch(15% 0.007 242.5)",
+          "oklch(26% 0.018 242.5)",
+          "oklch(37% 0.03 242.5)",
+          "oklch(48% 0.041 242.5)",
+          "oklch(59% 0.041 242.5)",
+          "oklch(70% 0.041 242.5)",
+          "oklch(82% 0.025 242.5)",
+          "oklch(94% 0.008 242.5)"
+        ]
+      },
+      "cyan": {
+        "role": "primary",
+        "displayName": "Signal Cyan",
+        "canonical": "oklch(75.8% 0.152 231.4)",
+        "tonalRamp": [
+          "oklch(15% 0.027 231.4)",
+          "oklch(26% 0.068 231.4)",
+          "oklch(37% 0.11 231.4)",
+          "oklch(48% 0.152 231.4)",
+          "oklch(59% 0.152 231.4)",
+          "oklch(70% 0.152 231.4)",
+          "oklch(82% 0.091 231.4)",
+          "oklch(94% 0.03 231.4)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Brand Blue",
+        "canonical": "oklch(61.5% 0.175 250.2)",
+        "tonalRamp": [
+          "oklch(15% 0.031 250.2)",
+          "oklch(26% 0.079 250.2)",
+          "oklch(37% 0.127 250.2)",
+          "oklch(48% 0.175 250.2)",
+          "oklch(59% 0.175 250.2)",
+          "oklch(70% 0.175 250.2)",
+          "oklch(82% 0.105 250.2)",
+          "oklch(94% 0.035 250.2)"
+        ]
+      },
+      "link": {
+        "role": "secondary",
+        "displayName": "Link Blue",
+        "canonical": "oklch(76% 0.14 237.5)",
+        "tonalRamp": [
+          "oklch(15% 0.025 237.5)",
+          "oklch(26% 0.063 237.5)",
+          "oklch(37% 0.102 237.5)",
+          "oklch(48% 0.14 237.5)",
+          "oklch(59% 0.14 237.5)",
+          "oklch(70% 0.14 237.5)",
+          "oklch(82% 0.084 237.5)",
+          "oklch(94% 0.028 237.5)"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "oklch(73.6% 0.087 244.1)",
+        "tonalRamp": [
+          "oklch(15% 0.015 244.1)",
+          "oklch(26% 0.039 244.1)",
+          "oklch(37% 0.063 244.1)",
+          "oklch(48% 0.087 244.1)",
+          "oklch(59% 0.087 244.1)",
+          "oklch(70% 0.087 244.1)",
+          "oklch(82% 0.052 244.1)",
+          "oklch(94% 0.017 244.1)"
+        ]
+      },
+      "cyan-mist": {
+        "role": "secondary",
+        "displayName": "Cyan Mist",
+        "canonical": "oklch(86.5% 0.079 234)",
+        "tonalRamp": [
+          "oklch(15% 0.014 234.0)",
+          "oklch(26% 0.036 234.0)",
+          "oklch(37% 0.057 234.0)",
+          "oklch(48% 0.079 234.0)",
+          "oklch(59% 0.079 234.0)",
+          "oklch(70% 0.079 234.0)",
+          "oklch(82% 0.047 234.0)",
+          "oklch(94% 0.016 234.0)"
+        ]
+      },
+      "button-blue": {
+        "role": "secondary",
+        "displayName": "Button Blue",
+        "canonical": "oklch(49.5% 0.15 252.4)",
+        "tonalRamp": [
+          "oklch(15% 0.026 252.4)",
+          "oklch(26% 0.068 252.4)",
+          "oklch(37% 0.109 252.4)",
+          "oklch(48% 0.15 252.4)",
+          "oklch(59% 0.15 252.4)",
+          "oklch(70% 0.15 252.4)",
+          "oklch(82% 0.09 252.4)",
+          "oklch(94% 0.03 252.4)"
+        ]
+      },
+      "button-blue-end": {
+        "role": "secondary",
+        "displayName": "Button Blue End",
+        "canonical": "oklch(56.7% 0.162 251.1)",
+        "tonalRamp": [
+          "oklch(15% 0.028 251.1)",
+          "oklch(26% 0.073 251.1)",
+          "oklch(37% 0.117 251.1)",
+          "oklch(48% 0.162 251.1)",
+          "oklch(59% 0.162 251.1)",
+          "oklch(70% 0.162 251.1)",
+          "oklch(82% 0.097 251.1)",
+          "oklch(94% 0.032 251.1)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(121 176 221 / 0.22)",
+        "tonalRamp": [
+          "oklch(15% 0.015 244.1)",
+          "oklch(26% 0.039 244.1)",
+          "oklch(37% 0.063 244.1)",
+          "oklch(48% 0.087 244.1)",
+          "oklch(59% 0.087 244.1)",
+          "oklch(70% 0.087 244.1)",
+          "oklch(82% 0.052 244.1)",
+          "oklch(94% 0.017 244.1)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Signal Hairline",
+        "canonical": "rgb(13 192 255 / 0.45)",
+        "tonalRamp": [
+          "oklch(15% 0.027 231.4)",
+          "oklch(26% 0.068 231.4)",
+          "oklch(37% 0.11 231.4)",
+          "oklch(48% 0.152 231.4)",
+          "oklch(59% 0.152 231.4)",
+          "oklch(70% 0.152 231.4)",
+          "oklch(82% 0.091 231.4)",
+          "oklch(94% 0.03 231.4)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Glass",
+        "canonical": "rgb(5 15 29 / 0.55)",
+        "tonalRamp": [
+          "#030a14",
+          "#050f1d",
+          "#02172b",
+          "#06223d",
+          "#05365e",
+          "oklch(48% 0.07 250)",
+          "oklch(70% 0.045 250)",
+          "oklch(94% 0.012 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Article title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings in the reading column; hero lead statement one step larger."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings: contents rail, related card, interactive slots."
+      },
+      "dek": {
+        "displayName": "Dek",
+        "purpose": "Standfirst under the article title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy at a 37.5rem measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Breadcrumb, contents entries, meta; 700 for buttons and tags."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions and contents numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-lift",
+        "value": "0 8px 20px -8px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.18)",
+        "purpose": "Primary button at rest."
+      },
+      {
+        "name": "button-lift-hover",
+        "value": "0 12px 24px -8px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.22)",
+        "purpose": "Primary button on hover."
+      },
+      {
+        "name": "panel-float",
+        "value": "0 24px 48px -28px rgb(0 0 0 / 0.8)",
+        "purpose": "Sticky contents rail panel."
+      },
+      {
+        "name": "figure-float",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.7)",
+        "purpose": "Hero figure; the PIN gate card uses the same shape at 0.8."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgb(13 192 255 / 0.25)",
+        "purpose": "Text field focus ring with a cyan border."
+      },
+      {
+        "name": "masthead-glass",
+        "value": "backdrop-filter: blur(18px)",
+        "purpose": "Frosted sticky masthead over navy-900 at 72 to 92%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing curve for every transition."
+      },
+      {
+        "name": "duration-state",
+        "value": "0.2s-0.25s",
+        "purpose": "Hover and state changes on links, buttons, cards, contents entries."
+      },
+      {
+        "name": "duration-draw",
+        "value": "1.6s",
+        "purpose": "One-time loop-arc draw after unlock."
+      },
+      {
+        "name": "stagger-node",
+        "value": "0.3s",
+        "purpose": "Delay between loop-diagram nodes appearing."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Smooth scroll off, loop rendered complete, orbit marker removed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "rail-stack",
+        "value": "1080px"
+      },
+      {
+        "name": "compact",
+        "value": "720px"
+      },
+      {
+        "name": "narrow",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Deep-blue gradient pill for the one primary action on a surface.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Continue reading <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem; border-radius: 999px; border: 0; font: 700 0.95rem/1.2 var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); color: #fff; text-decoration: none; background-color: #0062b3; background-image: linear-gradient(90deg, #0062b3 0%, #0a78d1 100%); box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.18); transition: transform 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { transform: translateY(-1px); background-image: linear-gradient(90deg, #00579f 0%, #0a6dbf 100%); box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.22); } .ds-btn:focus-visible { outline: 2px solid var(--cyan, #0dc0ff); outline-offset: 3px; } .ds-btn svg { width: 1em; height: 1em; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Glass pill with a sky hairline for secondary actions such as the masthead contact link.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Get in touch <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.4rem; border-radius: 999px; font: 700 0.95rem/1.2 var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); color: #fff; text-decoration: none; background: rgb(5 15 29 / 0.6); border: 1px solid rgb(121 176 221 / 0.35); transition: background-color 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-quiet:hover { background: rgb(13 192 255 / 0.1); border-color: var(--cyan, #0dc0ff); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--cyan, #0dc0ff); outline-offset: 3px; } .ds-btn-quiet svg { width: 1em; height: 1em; }"
+    },
+    {
+      "name": "Topic Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Pill label for the article's topic in the meta line.",
+      "html": "<span class=\"ds-tag\">AI &amp; CRM</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 0.3rem 0.85rem; border-radius: 999px; border: 1px solid var(--line, rgb(121 176 221 / 0.22)); background: rgb(13 192 255 / 0.08); color: #9fdcff; font: 700 0.875rem/1.4 var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); }"
+    },
+    {
+      "name": "Contents Rail",
+      "kind": "nav",
+      "refersTo": "toc-link",
+      "description": "Sticky 'On this page' panel with reading-progress hairline and numbered entries; the current section is cyan-washed.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"On this page\"><h2>On this page</h2><div class=\"ds-rail__progress\"><span></span></div><ol><li><a href=\"#\">Lorem ipsum dolor</a></li><li><a href=\"#\" aria-current=\"true\">Consectetur adipiscing</a></li><li><a href=\"#\">Sed do eiusmod</a></li></ol></nav>",
+      "css": ".ds-rail { max-width: 19rem; padding: 1.5rem 1.5rem 1.25rem; border-radius: 1.5rem; border: 1px solid var(--line, rgb(121 176 221 / 0.22)); background: linear-gradient(180deg, rgb(13 192 255 / 0.05), rgb(5 15 29 / 0.55)), #050f1d; box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8); font-family: var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); } .ds-rail h2 { margin: 0; font-size: 1.125rem; font-weight: 800; color: #fff; } .ds-rail__progress { margin: 0.9rem 0 1rem; height: 3px; border-radius: 3px; background: rgb(121 176 221 / 0.18); overflow: hidden; } .ds-rail__progress span { display: block; height: 100%; width: 45%; background: linear-gradient(90deg, #0087e8, #0dc0ff); } .ds-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; counter-reset: toc; } .ds-rail a { display: grid; grid-template-columns: 1.6rem 1fr; align-items: baseline; padding: 0.5rem 0.6rem; margin: 0 -0.6rem; border-radius: 0.75rem; color: #a9c3d8; text-decoration: none; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; transition: background-color 0.2s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 0.2s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-rail a::before { counter-increment: toc; content: counter(toc); font-size: 0.8125rem; font-weight: 800; color: rgb(121 176 221 / 0.6); font-variant-numeric: tabular-nums; } .ds-rail a:hover { color: #fff; background: rgb(121 176 221 / 0.08); } .ds-rail a:focus-visible { outline: 2px solid #0dc0ff; outline-offset: 3px; } .ds-rail a[aria-current=\"true\"] { color: #fff; background: rgb(13 192 255 / 0.1); } .ds-rail a[aria-current=\"true\"]::before { color: #0dc0ff; }"
+    },
+    {
+      "name": "Related Card",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Whole-card link panel for the article close; lifts 2px and slides its arrow on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"ds-card__title\">What does a Salesforce industry cloud include, and what do you still have to build?</span><span class=\"ds-card__more\">Read the article <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a>",
+      "css": ".ds-card { display: grid; gap: 0.5rem; max-width: 44rem; padding: 1.5rem 1.75rem; border-radius: 1.5rem; border: 1px solid var(--line, rgb(121 176 221 / 0.22)); background: rgb(5 15 29 / 0.55); color: #e6eff6; text-decoration: none; font-family: var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); transition: border-color 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-card:hover { border-color: var(--line-strong, rgb(13 192 255 / 0.45)); transform: translateY(-2px); } .ds-card:focus-visible { outline: 2px solid #0dc0ff; outline-offset: 3px; } .ds-card__title { font-size: 1.125rem; font-weight: 800; color: #fff; line-height: 1.35; } .ds-card__more { display: inline-flex; align-items: center; gap: 0.4rem; color: #47bdff; font-weight: 700; font-size: 0.9375rem; } .ds-card__more svg { width: 1em; height: 1em; transition: transform 0.25s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-card:hover .ds-card__more svg { transform: translateX(3px); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Provisional field pattern, shipped in the temporary PIN gate: dark navy well, 1rem corners, cyan focus border and ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" inputmode=\"numeric\" placeholder=\"PIN\" aria-label=\"PIN\">",
+      "css": ".ds-input { width: 100%; max-width: 20rem; font: 700 1.5rem/1.2 var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); letter-spacing: 0.35em; text-align: center; padding: 0.85rem 1rem; border-radius: 1rem; border: 1px solid rgb(121 176 221 / 0.35); background: rgb(2 8 18 / 0.7); color: #fff; caret-color: #0dc0ff; transition: border-color 0.2s; } .ds-input:focus { outline: none; border-color: #0dc0ff; box-shadow: 0 0 0 3px rgb(13 192 255 / 0.25); } .ds-input[aria-invalid=\"true\"] { border-color: #ff8a8a; }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "description": "Sticky frosted navy bar with the text wordmark and its cyan dot, an Insights link and a quiet pill.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-mast__mark\" href=\"#\">Ciberspring<span aria-hidden=\"true\"></span></a><nav><a class=\"ds-mast__link\" href=\"#\">Insights</a></nav></header>",
+      "css": ".ds-mast { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem 1.5rem; background: linear-gradient(180deg, rgb(5 15 29 / 0.92), rgb(5 15 29 / 0.72)); backdrop-filter: blur(18px); border-bottom: 1px solid rgb(121 176 221 / 0.12); font-family: var(--font, Montserrat, ui-sans-serif, system-ui, sans-serif); } .ds-mast__mark { display: inline-flex; align-items: baseline; gap: 0.1em; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; } .ds-mast__mark span { display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.08em; border-radius: 50%; background: #0dc0ff; } .ds-mast__link { color: #e6eff6; font-weight: 600; font-size: 0.95rem; text-decoration: none; } .ds-mast__link:hover { color: #fff; text-decoration: underline; } .ds-mast a:focus-visible { outline: 2px solid #0dc0ff; outline-offset: 3px; border-radius: 0.25rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Navy Reading Room",
+    "overview": "A Ciberspring Insights article is a quiet reading room set inside the brand's navy frame. The ground is a deep vertical navy gradient that brightens toward a blue glow as the reader descends; on it sits one calm, wide-margin reading column and, beside it, a sticky contents rail. Brand energy is carried by small, precise signals (a cyan dot in the wordmark, cyan numerals on the active contents entry, a cyan progress hairline, cyan nodes in the loop diagram), never by loud surfaces.\n\nDensity is low and the measure is long-form: body copy at 1.0625rem with a 1.7 line height, held to a 37.5rem measure. Hierarchy comes from a single family, Montserrat, split between heavy 800 display weights and a 500 reading weight. Containers are translucent navy panels with hairline sky-tinted borders and generous 1.5rem corners; controls and tags are pills. The world refuses both the generic white blog template and the neon-glow AI page: its glow is atmospheric, painted into the ground, and never outlines text or edges.\n\nThe system is brand-pinned to ciberspring.com's article pages so it can move there unchanged in spirit.",
+    "keyCharacteristics": [
+      "Deep navy vertical gradient ground with soft radial blue light; no white surfaces on screen.",
+      "One family (Montserrat variable, self-hosted): 800 for headings, 500 for reading, 600 to 700 for labels.",
+      "Cyan as signal, link blue as text, white as emphasis.",
+      "Translucent navy panels, hairline borders, 1.5rem corners; pills for every control and tag.",
+      "Soft sunken shadows below floating panels; depth otherwise from translucency and tone.",
+      "Motion is a single expo-out curve, short for state, slow only for the one-time loop draw."
+    ],
+    "rules": [
+      {
+        "name": "The Navy Ground Rule",
+        "body": "Every screen sits on the navy gradient. Content surfaces are translucent navy panels, never white or light gray; the only light surface is the print stylesheet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cyan Is Signal Rule",
+        "body": "Signal Cyan marks state and the one thing to notice: focus, current position, progress, a highlighted phrase. It is never a large fill and never the color of running links; links use Link Blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Legible Gradient Rule",
+        "body": "Button gradients stay in the deep-blue band (button-blue to button-blue-end) so white labels keep at least 4.5:1 across the pill. The lighter Brand Blue to Sky gradient named in the original direction was not shipped, because white text on Sky fails contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Montserrat is the only typeface. Hierarchy is weight (800 against 500) and size, never a second face, italic display, or a system display font.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tight-Only-When-Heavy Rule",
+        "body": "Negative letter-spacing belongs to 800-weight headings (-0.01em to -0.025em). Body, labels and buttons keep normal tracking; there is no uppercase tracked-out label style.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sunken Shadow Rule",
+        "body": "Shadows are black, soft and negative-spread, falling below the object. No colored outer glows on boxes or text, and no hard offset shadows; the only colored shadow is the field focus ring.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every screen on the navy gradient ground and build containers as translucent navy panels with a 1px hairline and 1.5rem corners.",
+      "Do keep running text in Mist Text at 500 weight, 1.0625rem/1.7, held to a 37.5rem measure; reserve Ink White for headings and emphasis.",
+      "Do use Signal Cyan for focus, current position, progress and single highlighted phrases, and Link Blue for inline links.",
+      "Do make every button and tag a pill, and keep primary button gradients in the Button Blue band so white labels pass 4.5:1.",
+      "Do use the single expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) for state changes at 0.2s to 0.25s, and honor prefers-reduced-motion.",
+      "Do draw icons as inline stroked SVG at 1em (actions) or 1.75rem (slot tiles), inheriting currentColor.",
+      "Do reference the :root custom properties rather than repeating hex values."
+    ],
+    "donts": [
+      "Don't introduce white or light-gray content surfaces; light belongs only to print.",
+      "Don't add a second typeface or swap in a system display face; Montserrat carries every role.",
+      "Don't put colored glows on boxes, borders or text, or use hard offset shadows; the world's glow lives in the ground's radial gradients.",
+      "Don't fill large areas with Signal Cyan or use it for running links.",
+      "Don't add uppercase tracked kicker or eyebrow labels above headings; the build has none and headings stand on their own.",
+      "Don't reuse the dashed interactive-slot placeholder for finished components; it exists only to mark undecided slots."
+    ]
+  }
+}
