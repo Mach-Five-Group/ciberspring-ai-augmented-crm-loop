@@ -294,6 +294,16 @@ a:hover { color: var(--ink); text-decoration-color: var(--cyan); }
 .interactive-slot h3 { margin: 0; font-size: 1.125rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
 .interactive-slot p { margin: 0.35rem 0 0; font-size: 0.9375rem; color: var(--text-muted); max-width: 46ch; }
 
+/* <cs-card-cycle> before its script loads (or without JS): show the cards as a plain panel */
+cs-card-cycle:not(:defined) {
+  display: grid; gap: 1.75rem; margin: 2.5rem 0;
+  padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius-lg);
+  border: 1px solid var(--line); background: var(--panel);
+}
+cs-card-cycle:not(:defined) h3 { margin: 0 0 0.75rem; font-size: 1.25rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+cs-card-cycle:not(:defined) ul { margin: 0; padding-left: 1.25rem; }
+cs-card-cycle:not(:defined) li::marker { color: var(--cyan); }
+
 /* Close */
 .article-end {
   margin: 3.5rem 0 0; padding-top: 2.25rem;

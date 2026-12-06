@@ -8,6 +8,10 @@ Static HTML/CSS/JS, no build step. Published from the `gh-pages` branch as a PIN
 - **Keep the PIN gate working.** `pin-gate.js` loads synchronously in `<head>` and `<html class="pin-locked">` hides the page until a PIN whose digits sum to 9 is entered. Removing both lines lifts the gate when the article goes live (also remove `robots.txt` and the `noindex` meta then).
 - Copy is placeholder (lorem ipsum); don't invent statistics, quotes, customers or author credentials.
 
+## Components
+
+- `<cs-card-cycle>` (`js/cs-card-cycle.js`): interactive element 1. Cards are plain `<article><h3>caption</h3><ul><li>…</li></ul></article>` children; the component types each caption, reveals bullets one by one, holds, removes the card in reverse and moves on. Attributes: `type-speed`, `bullet-delay`, `hold` (ms). Has Pause/Play and step dots; pauses on hover, focus, off-screen and hidden tab; honours reduced motion. Every interactive element carries `data-interactive="N"` so `tools/build_llms.py` lists it.
+
 ## Local preview
 
 Double-click `open-page.command`: it rebuilds `llms.txt`, starts the local server in the background if needed (http://localhost:8000) and opens the page in the browser. Stop the server with `lsof -ti tcp:8000 | xargs kill`.

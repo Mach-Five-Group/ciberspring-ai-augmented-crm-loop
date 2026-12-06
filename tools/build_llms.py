@@ -9,7 +9,9 @@ then H2 sections of links. Everything is read from index.html:
   - title:     <h1 class="article-title">
   - summary:   <p class="article-dek">
   - sections:  each <section id> in .article-body and its <h2>
-  - slots:     each figure.interactive-slot (its <h3> and <p>)
+  - interactive elements: every element with data-interactive. A placeholder
+               slot contributes its <h3> and <p>; a <cs-card-cycle> contributes
+               its aria-label and the caption (<h3>) of each card.
 Change BASE_URL when the article moves to its permanent home.
 """
 from html.parser import HTMLParser
@@ -28,12 +30,12 @@ class Article(HTMLParser):
         self.title = ""
         self.dek = ""
         self.sections = []  # [id, heading, [paragraph, ...]]
-        self.slots = []     # [section_id, heading, text]
+        self.slots = []     # dicts: section, tag, label, h3s, p
         self.related = []   # [title, href]
         self._capture = None
         self._buf = []
         self._section = None
-        self._in_slot = False
+        self._slot = None   # (tag, item) while inside a data-interactive element
         self._in_related = None
 
     def handle_starttag(self, tag, attrs):
@@ -46,15 +48,19 @@ class Article(HTMLParser):
         elif tag == "section" and a.get("id"):
             self._section = [a["id"], "", []]
             self.sections.append(self._section)
-        elif tag == "figure" and "interactive-slot" in cls:
-            self._in_slot = True
-            self.slots.append([self._section[0] if self._section else "", "", ""])
+        elif "data-interactive" in a and self._slot is None:
+            item = {"section": self._section[0] if self._section else "", "tag": tag,
+                    "label": a.get("aria-label") or "", "h3s": [], "p": ""}
+            self.slots.append(item)
+            self._slot = (tag, item)
         elif tag == "h2" and self._section is not None and not self._section[1]:
             self._start("h2")
-        elif tag == "h3" and self._in_slot:
+        elif tag == "h3" and self._slot:
             self._start("slot_h")
-        elif tag == "p" and self._in_slot:
+        elif tag == "p" and self._slot and not self._slot[1]["p"]:
             self._start("slot_p")
+        elif tag in ("p", "li") and self._slot:
+            pass  # card bullets are not article paragraphs
         elif tag == "p" and self._section is not None:
             self._start("para")
         elif tag == "a" and "related" in cls:
@@ -63,8 +69,8 @@ class Article(HTMLParser):
             self._start("related")
 
     def handle_endtag(self, tag):
-        if tag == "figure" and self._in_slot:
-            self._in_slot = False
+        if self._slot and tag == self._slot[0]:
+            self._slot = None
         elif tag == "section":
             self._section = None
         elif tag == "a" and self._in_related is not None:
@@ -78,8 +84,8 @@ class Article(HTMLParser):
             elif kind == "dek": self.dek = text
             elif kind == "h2": self._section[1] = text
             elif kind == "para": self._section[2].append(text)
-            elif kind == "slot_h": self.slots[-1][1] = text
-            elif kind == "slot_p": self.slots[-1][2] = text
+            elif kind == "slot_h": self.slots[-1]["h3s"].append(text)
+            elif kind == "slot_p": self.slots[-1]["p"] = text
             elif kind == "related": self._in_related[0] = text
 
     def handle_data(self, data):
@@ -120,9 +126,18 @@ def build():
         lines.append(f"- [{h}]({BASE_URL}#{sid}): {summary}".rstrip(": "))
     if p.slots:
         lines += ["", "## Interactive elements", ""]
-        for sid, h, text in p.slots:
+        for item in p.slots:
+            sid = item["section"]
             where = heading.get(sid, "")
-            lines.append(f"- [{h}]({BASE_URL}#{sid}): in \"{where}\". {text}".strip())
+            if item["tag"] == "cs-card-cycle":
+                title = item["label"] or "Card sequence"
+                caps = ", ".join(f"\"{c}\"" for c in item["h3s"])
+                desc = ("Animated card sequence: each card types its caption, then reveals its "
+                        f"bullet points one by one before the next card. Cards: {caps}.")
+            else:
+                title = item["label"] or (item["h3s"][0] if item["h3s"] else "Interactive element")
+                desc = item["p"]
+            lines.append(f"- [{title}]({BASE_URL}#{sid}): in \"{where}\". {desc}".strip())
     if p.related:
         lines += ["", "## Optional", ""]
         for title, href in p.related:

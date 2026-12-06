@@ -13,7 +13,7 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 
 ## Interactive elements
 
-- [Interactive element 1](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): in "Lorem ipsum dolor". Placeholder. The tool for this spot is still to be decided.
+- [Key points, card by card](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): in "Lorem ipsum dolor". Animated card sequence: each card types its caption, then reveals its bullet points one by one before the next card. Cards: "Lorem ipsum dolor sit amet", "Sed ut perspiciatis unde omnis", "Nam libero tempore, cum soluta".
 - [Interactive element 2](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): in "Consectetur adipiscing". Placeholder. The tool for this spot is still to be decided.
 - [Interactive element 3](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): in "Sed do eiusmod". Placeholder. The tool for this spot is still to be decided.
 - [Interactive element 4](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-minim): in "Ut enim ad minim". Placeholder. The tool for this spot is still to be decided.
