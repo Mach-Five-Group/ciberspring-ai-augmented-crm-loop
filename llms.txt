@@ -6,6 +6,7 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 
 ## Article sections
 
+- [The Data Agency Vision](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-vision): A new paradigm for human-centered enterprise intelligence
 - [Lorem ipsum dolor](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 - [Consectetur adipiscing](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): Aliquam quam lectus, facilisis auctor, ultrices ut, elementum vulputate, nunc.
 - [Sed do eiusmod](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): Donec mollis hendrerit risus.
@@ -15,8 +16,15 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 
 - [Key points, card by card](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): in "Lorem ipsum dolor". Animated card sequence: each card types its caption, then reveals its bullet points one by one before the next card. Cards: "Lorem ipsum dolor sit amet", "Sed ut perspiciatis unde omnis", "Nam libero tempore, cum soluta".
 - [One sentence, changing ending](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): in "Consectetur adipiscing". Animated sentence "Lorem ipsum dolor sit amet, consectetur adipiscing …" whose last word is typed off and the next typed on, in turn. Endings: "elit", "tempor", "incididunt", "aliqua".
-- [Interactive element 3](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): in "Sed do eiusmod". Placeholder. The tool for this spot is still to be decided.
+- [Questions we hear, and our answers](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): in "Sed do eiusmod". Animated FAQ: each question types on in quotes, then its answer appears below it, one pair at a time. 4 questions, listed under FAQ below.
 - [Interactive element 4](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-minim): in "Ut enim ad minim". Placeholder. The tool for this spot is still to be decided.
+
+## FAQ
+
+- Lorem ipsum dolor sit amet, consectetur adipiscing elit? Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.
+- Duis aute irure dolor in reprehenderit in voluptate? Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+- Nemo enim ipsam voluptatem quia voluptas sit aspernatur? Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.
+- Quis autem vel eum iure reprehenderit qui in ea voluptate? At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.
 
 ## Optional
 

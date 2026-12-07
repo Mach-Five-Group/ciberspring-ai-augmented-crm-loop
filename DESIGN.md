@@ -147,7 +147,7 @@ A cold, single-hue navy-to-cyan family: every color sits between hue 231 and 252
 - **Link Blue** (link): inline links in the reading column and rail actions. Lighter and less saturated than Signal Cyan so running text stays calm; underlined with a 1px rule at 0.22em offset, turning white with a cyan underline on hover.
 - **Button Blue** (button-blue to button-blue-end): the primary button's horizontal gradient. A deeper blue than Brand Blue so white labels hold contrast across the whole pill.
 - **Cyan Mist** (cyan-mist): text on pill tags, over a faint cyan wash.
-- **Signal Orange** (orange): the warm counterpoint, used only for the changing word in `<cs-word-cycle>` (its text, caret and active step) and a faint 0.10 glow in that panel's corner. About 8:1 on Night Navy. Never for links, buttons or body text.
+- **Signal Orange** (orange): the warm counterpoint, used only inside the cycling panels: the changing word in `<cs-word-cycle>` (text and caret), the answers in `<cs-faq-cycle>`, the current step bar in both, and a faint 0.10 glow in their corner. About 8:1 on Night Navy. Never for links, buttons or body text.
 
 ### Neutral
 - **Abyss Navy** (navy-950): the footer floor, the darkest band.
@@ -249,6 +249,9 @@ Shipped only in the preview PIN gate, which is temporary; treat it as the provis
 
 ### Word Cycle (`<cs-word-cycle>`)
 A panel (1.5rem corners, hairline, navy glass with a faint orange glow bottom-left) holding one sentence at the Display size (800, clamp(2.25rem, 1.4rem + 3vw, 3.5rem), 1.08, -0.025em) in Ink White. Its last word is Signal Orange: typed off at half speed, then the next ending typed on with a 3px orange caret, held about 2.4s. A footer of step bars (orange when current) and an "N / M" count matches `<cs-card-cycle>`. Height is fixed to the longest ending. Pauses on hover, focus, off-screen and hidden tab; under reduced motion words swap with a fade.
+
+### FAQ Cycle (`<cs-faq-cycle>`)
+The same panel as the Word Cycle. Each question types on in curly quotes at the Headline size (800, clamp(1.5rem, 1.2rem + 1vw, 1.875rem), 1.25) in Ink White, with a cyan caret and the opening quote hung into the margin (text-indent -0.42em) so the words align with the answer. The answer then rises in below at 600 1.125rem/1.6 in Signal Orange, 38rem max. The pair holds 3s plus about 200ms per answer word, then the answer lifts out and the question deletes backwards. Content comes only from the page's FAQPage JSON-LD. Same footer, pausing and reduced-motion behaviour as the other cycles.
 
 ### Loop Diagram (signature)
 An inline SVG figure inside the hero panel: a dashed sky track, a gradient arc (Brand Blue to Signal Cyan, 3px, round caps), four numbered nodes (dark navy fill, cyan stroke, cyan 800 numerals) with white 700 labels, and a cyan-washed core. It draws once after unlock: the arc strokes in over 1.6s, nodes fade and scale in with 0.3s stagger, then one white marker orbits. Under reduced motion it renders complete and the marker is removed.

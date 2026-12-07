@@ -15,6 +15,36 @@
   <script src="js/article.js" defer></script>
   <script src="js/cs-card-cycle.js" defer></script>
   <script src="js/cs-word-cycle.js" defer></script>
+  <script src="js/cs-faq-cycle.js" defer></script>
+  <!-- FAQ: the single source for <cs-faq-cycle> and for search engines. Placeholder copy; replace the questions and answers before launch. -->
+  <script type="application/ld+json" id="faq-data">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation." }
+      },
+      {
+        "@type": "Question",
+        "name": "Duis aute irure dolor in reprehenderit in voluptate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." }
+      },
+      {
+        "@type": "Question",
+        "name": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora." }
+      },
+      {
+        "@type": "Question",
+        "name": "Quis autem vel eum iure reprehenderit qui in ea voluptate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti." }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#article">Skip to article</a>
@@ -105,6 +135,7 @@
           <h2>On this page</h2>
           <div class="rail__progress" aria-hidden="true"><span></span></div>
           <ol class="toc">
+            <li><a href="#s-vision">The Data Agency Vision</a></li>
             <li><a href="#s-lorem">Lorem ipsum dolor</a></li>
             <li><a href="#s-consectetur">Consectetur adipiscing</a></li>
             <li><a href="#s-eiusmod">Sed do eiusmod</a></li>
@@ -118,6 +149,22 @@
       </aside>
 
       <div class="article-body">
+        <section id="s-vision" class="opening" aria-labelledby="h-vision">
+          <h2 id="h-vision">The Data Agency Vision</h2>
+          <p class="opening__kicker">A new paradigm for human-centered enterprise intelligence</p>
+          <p>The modern enterprise is rich in data, applications, analytics, and technological capability. Yet the experience of accessing, understanding, and acting upon this intelligence remains fragmented across organizational boundaries and disconnected systems.</p>
+          <p>We believe the next evolution of enterprise technology should be fundamentally human-centered.</p>
+          <p>Rather than requiring people to navigate increasingly complex technology ecosystems, we envision an environment in which technology adapts to human intent — connecting information, intelligence, and business capabilities into a cohesive experience.</p>
+          <p>At the center of this vision is a simple but powerful proposition:</p>
+          <p class="proposition">
+            <span><strong>Data Agency</strong> is the human philosophy.</span>
+            <span><strong>WebMCP</strong> is an enabling interaction mechanism.</span>
+            <span><strong>AI</strong> is the intelligence.</span>
+            <span><strong>The enterprise</strong> is the opportunity.</span>
+          </p>
+          <p>Together, these concepts provide a framework for reimagining how people interact with information, how intelligent systems coordinate enterprise capabilities, and how organizations translate data into meaningful decisions and action.</p>
+        </section>
+
         <section id="s-lorem" aria-labelledby="h-lorem">
           <h2 id="h-lorem">Lorem ipsum dolor</h2>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
@@ -177,15 +224,7 @@
           <p>Donec mollis hendrerit risus. Phasellus nec sem in justo pellentesque facilisis. Etiam imperdiet imperdiet orci. Nunc nec neque. Phasellus leo dolor, tempus non, auctor et, hendrerit quis, nisi.</p>
           <p>Maecenas malesuada elit lectus felis, malesuada ultricies. Curabitur et ligula. Ut molestie a, ultricies porta urna. Vestibulum commodo volutpat a, convallis ac, laoreet enim. Phasellus fermentum in, dolor.</p>
           <p>Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.</p>
-          <figure class="interactive-slot" data-slot="3" data-interactive="3">
-            <div class="interactive-slot__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>
-            </div>
-            <figcaption>
-              <h3>Interactive element 3</h3>
-              <p>Placeholder. The tool for this spot is still to be decided.</p>
-            </figcaption>
-          </figure>
+          <cs-faq-cycle data-interactive="3" source="faq-data" role="region" aria-label="Questions we hear, and our answers"></cs-faq-cycle>
           <p>Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque sit amet est et sapien ullamcorper pharetra. Vestibulum erat wisi, condimentum sed, commodo vitae, ornare sit amet, wisi.</p>
           <p>Aenean fermentum, elit eget tincidunt condimentum, eros ipsum rutrum orci, sagittis tempus lacus enim ac dui. Donec non enim in turpis pulvinar facilisis. Ut felis. Praesent dapibus, neque id cursus faucibus.</p>
         </section>

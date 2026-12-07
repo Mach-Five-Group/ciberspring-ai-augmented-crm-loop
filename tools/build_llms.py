@@ -12,10 +12,15 @@ then H2 sections of links. Everything is read from index.html:
   - interactive elements: every element with data-interactive. A placeholder
                slot contributes its <h3> and <p>; a <cs-card-cycle> contributes
                its aria-label and the caption (<h3>) of each card; a
-               <cs-word-cycle> contributes its sentence (<p>) and endings (<li>).
+               <cs-word-cycle> contributes its sentence (<p>) and endings (<li>);
+               a <cs-faq-cycle> contributes the questions of the FAQPage JSON-LD
+               named by its source attribute.
+  - FAQ:       the FAQPage JSON-LD (<script type="application/ld+json">), listed
+               in full under its own heading.
 Change BASE_URL when the article moves to its permanent home.
 """
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import sys
 
@@ -33,6 +38,7 @@ class Article(HTMLParser):
         self.sections = []  # [id, heading, [paragraph, ...]]
         self.slots = []     # dicts: section, tag, label, h3s, p
         self.related = []   # [title, href]
+        self.ldjson = []    # (id, parsed JSON-LD)
         self._capture = None
         self._buf = []
         self._section = None
@@ -42,7 +48,10 @@ class Article(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         cls = (a.get("class") or "").split()
-        if tag == "h1" and "article-title" in cls:
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
+            self._ld_id = a.get("id") or ""
+            self._start("ldjson")
+        elif tag == "h1" and "article-title" in cls:
             self._start("title")
         elif tag == "p" and "article-dek" in cls:
             self._start("dek")
@@ -51,7 +60,8 @@ class Article(HTMLParser):
             self.sections.append(self._section)
         elif "data-interactive" in a and self._slot is None:
             item = {"section": self._section[0] if self._section else "", "tag": tag,
-                    "label": a.get("aria-label") or "", "h3s": [], "p": "", "lis": []}
+                    "label": a.get("aria-label") or "", "h3s": [], "p": "", "lis": [],
+                    "source": a.get("source") or ""}
             self.slots.append(item)
             self._slot = (tag, item)
         elif tag == "h2" and self._section is not None and not self._section[1]:
@@ -80,8 +90,9 @@ class Article(HTMLParser):
             if self._in_related[0]:
                 self.related.append(self._in_related)
             self._in_related = None
-        if self._capture and tag in ("h1", "h2", "h3", "p", "span", "li"):
-            text = " ".join("".join(self._buf).split())
+        if self._capture and tag in ("h1", "h2", "h3", "p", "span", "li", "script"):
+            raw = self._buf
+            text = " ".join("".join(raw).split())
             kind, self._capture, self._buf = self._capture, None, []
             if kind == "title": self.title = text
             elif kind == "dek": self.dek = text
@@ -91,6 +102,9 @@ class Article(HTMLParser):
             elif kind == "slot_p": self.slots[-1]["p"] = text
             elif kind == "slot_li": self.slots[-1]["lis"].append(text)
             elif kind == "related": self._in_related[0] = text
+            elif kind == "ldjson":
+                try: self.ldjson.append((self._ld_id, json.loads("".join(raw))))
+                except ValueError: sys.exit(f"build_llms: JSON-LD #{self._ld_id} in index.html is not valid JSON")
 
     def handle_data(self, data):
         if self._capture:
@@ -98,6 +112,30 @@ class Article(HTMLParser):
 
     def _start(self, kind):
         self._capture, self._buf = kind, []
+
+
+def find_faq(data):
+    if isinstance(data, list):
+        for d in data:
+            f = find_faq(d)
+            if f: return f
+        return None
+    if not isinstance(data, dict): return None
+    t = data.get("@type")
+    if t == "FAQPage" or (isinstance(t, list) and "FAQPage" in t): return data
+    return find_faq(data.get("@graph"))
+
+
+def faq_pairs(faq):
+    items = (faq or {}).get("mainEntity") or []
+    if isinstance(items, dict): items = [items]
+    out = []
+    for q in items:
+        a = q.get("acceptedAnswer") or {}
+        if isinstance(a, list): a = a[0] if a else {}
+        name, text = " ".join(str(q.get("name", "")).split()), " ".join(str(a.get("text", "")).split())
+        if name and text: out.append((name, text))
+    return out
 
 
 def first_sentence(text, limit=160):
@@ -113,6 +151,8 @@ def build():
         sys.exit("build_llms: could not find the article title or sections in index.html")
 
     heading = {sid: h for sid, h, _ in p.sections}
+    faq_by_id = {i: find_faq(d) for i, d in p.ldjson}
+    page_faq = next((f for f in faq_by_id.values() if f), None)
     lines = [
         f"# {p.title}",
         "",
@@ -143,10 +183,20 @@ def build():
                 ends = ", ".join(f"\"{w}\"" for w in item["lis"])
                 desc = (f"Animated sentence \"{item['p']} …\" whose last word is typed off and the "
                         f"next typed on, in turn. Endings: {ends}.")
+            elif item["tag"] == "cs-faq-cycle":
+                title = item["label"] or "FAQ"
+                pairs = faq_pairs(faq_by_id.get(item["source"]) if item["source"] else page_faq)
+                desc = ("Animated FAQ: each question types on in quotes, then its answer appears "
+                        f"below it, one pair at a time. {len(pairs)} questions, listed under FAQ below.")
             else:
                 title = item["label"] or (item["h3s"][0] if item["h3s"] else "Interactive element")
                 desc = item["p"]
             lines.append(f"- [{title}]({BASE_URL}#{sid}): in \"{where}\". {desc}".strip())
+    pairs = faq_pairs(page_faq)
+    if pairs:
+        lines += ["", "## FAQ", ""]
+        for q, a in pairs:
+            lines.append(f"- {q} {a}")
     if p.related:
         lines += ["", "## Optional", ""]
         for title, href in p.related:
