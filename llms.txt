@@ -2,7 +2,7 @@
 
 > Data Agency, Human-Centered AI, and the Future of Connected Enterprise Experiences.
 
-A long-form Ciberspring Insights article with interactive elements, written for revenue and operations teams. Status: pre-release preview for stakeholder review; the copy is placeholder text and some interactive elements are still placeholders.
+A long-form Ciberspring Insights article with interactive elements, written for revenue and operations teams. Status: pre-release preview for stakeholder review; most of the copy is still placeholder text.
 
 ## Article sections
 
@@ -17,7 +17,7 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 - [Key points, card by card](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): in "Lorem ipsum dolor". Animated card sequence: each card types its caption, then reveals its bullet points one by one before the next card. Cards: "Lorem ipsum dolor sit amet", "Sed ut perspiciatis unde omnis", "Nam libero tempore, cum soluta".
 - [One sentence, changing ending](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): in "Consectetur adipiscing". Animated sentence "Lorem ipsum dolor sit amet, consectetur adipiscing …" whose last word is typed off and the next typed on, in turn. Endings: "elit", "tempor", "incididunt", "aliqua".
 - [Questions we hear, and our answers](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): in "Sed do eiusmod". Animated FAQ: each question types on in quotes, then its answer appears below it, one pair at a time. 4 questions, listed under FAQ below.
-- [Interactive element 4](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-minim): in "Ut enim ad minim". Placeholder. The tool for this spot is still to be decided.
+- [Chat surface demo, with its live bus inspector](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-minim): in "Ut enim ad minim". Demo surface built from Machvive Chat Syncopation web components. It runs the echo transport, so replies repeat what you type: no model is connected and nothing leaves your browser. The inspector below it shows the components' bus traffic as it happens.
 
 ## FAQ
 
@@ -25,6 +25,12 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 - Duis aute irure dolor in reprehenderit in voluptate? Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 - Nemo enim ipsam voluptatem quia voluptas sit aspernatur? Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora.
 - Quis autem vel eum iure reprehenderit qui in ea voluptate? At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.
+
+## Open-source packages
+
+- [@machfivetechchicago/machvive-chat-syncopation-ai](https://www.npmjs.com/package/@machfivetechchicago/machvive-chat-syncopation-ai): Dependency-free web components for prototyping complex chat interactions — engagement, low cognitive load, and user agency over their own data.
+- [@machfivetechchicago/machvive-neodigm55-ux](https://www.npmjs.com/package/@machfivetechchicago/machvive-neodigm55-ux): Neodigm 55 as dependency-free Web Components — a page-level choreographer that moves colour and attention across every themed element, plus the components it conducts.
+- [@machfivetechchicago/machvive-webmcp-ai](https://www.npmjs.com/package/@machfivetechchicago/machvive-webmcp-ai): I don't want to use your product's agent; I want my agent to be able to use your product.
 
 ## Optional
 

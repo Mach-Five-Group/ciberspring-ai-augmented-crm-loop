@@ -106,6 +106,26 @@
     });
   });
 
+  // Other copy-link buttons: <button data-copy-href="path" data-copy-label="name">.
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy-href]"), function (btn) {
+    var icon = btn.querySelector(".copy-link__icon");
+    btn.addEventListener("click", function () {
+      var url = new URL(btn.getAttribute("data-copy-href"), location.href).href;
+      var name = btn.getAttribute("data-copy-label") || "link";
+      copyText(url).then(function () {
+        if (icon) icon.innerHTML = ICON_CHECK;
+        btn.classList.add("is-copied");
+        toast("Link to " + name + " copied");
+        setTimeout(function () {
+          if (icon) icon.innerHTML = ICON_LINK;
+          btn.classList.remove("is-copied");
+        }, 1800);
+      }, function () {
+        toast("Couldn't copy. Open the " + name + " link and copy it from the address bar.");
+      });
+    });
+  });
+
   // A shared link lands on the PIN gate; jump to its section once unlocked.
   function jumpToHash() {
     var target = location.hash && document.getElementById(location.hash.slice(1));

@@ -369,6 +369,35 @@ cs-word-cycle:not(:defined) li { color: var(--orange); font-size: 1.25rem; font-
 /* <cs-faq-cycle> takes its content from the FAQ JSON-LD, so there is nothing to show without JS */
 cs-faq-cycle:not(:defined) { display: none; }
 
+/* Interactive element 4: Machvive Chat Syncopation demo, themed to the article */
+.chat-demo {
+  margin: 2.5rem 0; display: grid; gap: 1rem;
+  --mcs-fg: var(--text);
+  --mcs-muted: var(--text-muted);
+  --mcs-bg: var(--navy-900);
+  --mcs-surface: var(--navy-850);
+  --mcs-user-bg: var(--navy-700);
+  --mcs-assistant-bg: var(--navy-800);
+  --mcs-border: rgb(121 176 221 / 0.22);
+  --mcs-accent: var(--cyan);
+  --mcs-accent-fg: var(--navy-950);
+  --mcs-danger: #ff8a8a;
+  --mcs-radius: 0.75rem;
+  --mcs-font: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --mcs-scroll-track: var(--navy-850);
+  --mcs-scroll-thumb: rgb(121 176 221 / 0.35);
+  --mcs-scroll-thumb-hover: rgb(121 176 221 / 0.55);
+  --mcs-height: 26rem;
+  --mcs-inspector-height: 14rem;
+}
+.chat-demo machvive-chat-syncopation-services { display: grid; gap: 1rem; }
+.chat-demo machvive-chat-syncopation,
+.chat-demo machvive-chat-syncopation-inspector {
+  /* The components draw their own border, fill and layout; the page only sets the panel corner and lift. */
+  border-radius: var(--radius-lg); box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+}
+.chat-demo figcaption p { margin: 0; max-width: 37.5rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); }
+
 /* Close */
 .article-end {
   margin: 3.5rem 0 0; padding-top: 2.25rem;
@@ -445,6 +474,21 @@ cs-faq-cycle:not(:defined) { display: none; }
   font-size: 0.875rem; color: var(--text-muted);
 }
 .site-footer p { margin: 0; }
+.llms-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.llms-link a { color: var(--link); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.llms-link a:hover { color: var(--ink); text-decoration-color: var(--cyan); }
+.copy-link {
+  appearance: none; display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.3rem 0.85rem; border-radius: var(--radius-pill);
+  border: 1px solid rgb(121 176 221 / 0.35); background: rgb(5 15 29 / 0.6); color: var(--ink);
+  font: inherit; font-size: 0.8125rem; font-weight: 700; line-height: 1.2; cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+.copy-link:hover { border-color: var(--cyan); background: rgb(13 192 255 / 0.1); }
+.copy-link:focus-visible, .llms-link a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.copy-link.is-copied { color: var(--cyan); border-color: var(--cyan); }
+.copy-link__icon { display: inline-grid; }
+.copy-link__icon svg { width: 1em; height: 1em; }
 
 /* ---------- Responsive ---------- */
 
@@ -479,7 +523,7 @@ cs-faq-cycle:not(:defined) { display: none; }
 }
 
 @media print {
-  .masthead, .rail, .skip-link, .site-footer, .interactive-slot, .heading-copy, .copy-toast { display: none; }
+  .masthead, .rail, .skip-link, .site-footer, .interactive-slot, .heading-copy, .copy-toast, .copy-link { display: none; }
   body { background: #fff; color: #111; }
   .article-title, .article-body h2 { color: #000; }
 }

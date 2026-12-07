@@ -17,6 +17,8 @@ then H2 sections of links. Everything is read from index.html:
                named by its source attribute.
   - FAQ:       the FAQPage JSON-LD (<script type="application/ld+json">), listed
                in full under its own heading.
+  - packages:  every Product node in the page's JSON-LD (the open-source
+               packages), listed with its npm link and description.
 Change BASE_URL when the article moves to its permanent home.
 """
 from html.parser import HTMLParser
@@ -141,6 +143,20 @@ def faq_pairs(faq):
     return out
 
 
+def products(datas):
+    out = []
+    def walk(n):
+        if isinstance(n, list):
+            for x in n: walk(x)
+        elif isinstance(n, dict):
+            t = n.get("@type")
+            if t == "Product" or (isinstance(t, list) and "Product" in t):
+                out.append((n.get("name", ""), n.get("url", ""), n.get("description", "")))
+            walk(n.get("@graph"))
+    walk(datas)
+    return [x for x in out if x[0] and x[1]]
+
+
 def first_sentence(text, limit=160):
     end = text.find(". ")
     s = text if end == -1 else text[: end + 1]
@@ -163,7 +179,7 @@ def build():
         "",
         "A long-form Ciberspring Insights article with interactive elements, written for "
         "revenue and operations teams. Status: pre-release preview for stakeholder review; "
-        "the copy is placeholder text and some interactive elements are still placeholders.",
+        "most of the copy is still placeholder text.",
         "",
         "## Article sections",
         "",
@@ -200,6 +216,11 @@ def build():
         lines += ["", "## FAQ", ""]
         for q, a in pairs:
             lines.append(f"- {q} {a}")
+    pkgs = products([d for _, d in p.ldjson])
+    if pkgs:
+        lines += ["", "## Open-source packages", ""]
+        for name, url, desc in pkgs:
+            lines.append(f"- [{name}]({url}): {desc}".rstrip(": "))
     if p.related:
         lines += ["", "## Optional", ""]
         for title, href in p.related:
