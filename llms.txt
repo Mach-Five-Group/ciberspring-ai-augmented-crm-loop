@@ -2,7 +2,7 @@
 
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 
-A long-form Ciberspring Insights article with interactive elements, written for revenue and operations teams. Status: pre-release preview for stakeholder review; the copy is placeholder text and the interactive elements are not built yet.
+A long-form Ciberspring Insights article with interactive elements, written for revenue and operations teams. Status: pre-release preview for stakeholder review; the copy is placeholder text and some interactive elements are still placeholders.
 
 ## Article sections
 
@@ -14,7 +14,7 @@ A long-form Ciberspring Insights article with interactive elements, written for 
 ## Interactive elements
 
 - [Key points, card by card](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-lorem): in "Lorem ipsum dolor". Animated card sequence: each card types its caption, then reveals its bullet points one by one before the next card. Cards: "Lorem ipsum dolor sit amet", "Sed ut perspiciatis unde omnis", "Nam libero tempore, cum soluta".
-- [Interactive element 2](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): in "Consectetur adipiscing". Placeholder. The tool for this spot is still to be decided.
+- [One sentence, changing ending](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-consectetur): in "Consectetur adipiscing". Animated sentence "Lorem ipsum dolor sit amet, consectetur adipiscing …" whose last word is typed off and the next typed on, in turn. Endings: "elit", "tempor", "incididunt", "aliqua".
 - [Interactive element 3](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-eiusmod): in "Sed do eiusmod". Placeholder. The tool for this spot is still to be decided.
 - [Interactive element 4](https://mach-five-group.github.io/ciberspring-ai-augmented-crm-loop/#s-minim): in "Ut enim ad minim". Placeholder. The tool for this spot is still to be decided.
 

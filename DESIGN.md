@@ -11,6 +11,7 @@ colors:
   text: "#e6eff6"
   text-muted: "#a9c3d8"
   cyan: "#0dc0ff"
+  orange: "#ff8a3d"
   blue: "#0087e8"
   link: "#47bdff"
   sky: "#79b0dd"
@@ -136,7 +137,7 @@ The system is brand-pinned to ciberspring.com's article pages so it can move the
 
 ## Colors
 
-A cold, single-hue navy-to-cyan family: every color sits between hue 231 and 252, so the page reads as one material lit from within.
+A cold, single-hue navy-to-cyan family: every color sits between hue 231 and 252, so the page reads as one material lit from within. One warm exception, Signal Orange, exists for a single job.
 
 ### Primary
 - **Signal Cyan** (cyan): the brand's signal. Focus rings, active contents numerals, the progress bar's leading end, loop-diagram nodes and highlighted phrases in display copy. Small areas only.
@@ -146,6 +147,7 @@ A cold, single-hue navy-to-cyan family: every color sits between hue 231 and 252
 - **Link Blue** (link): inline links in the reading column and rail actions. Lighter and less saturated than Signal Cyan so running text stays calm; underlined with a 1px rule at 0.22em offset, turning white with a cyan underline on hover.
 - **Button Blue** (button-blue to button-blue-end): the primary button's horizontal gradient. A deeper blue than Brand Blue so white labels hold contrast across the whole pill.
 - **Cyan Mist** (cyan-mist): text on pill tags, over a faint cyan wash.
+- **Signal Orange** (orange): the warm counterpoint, used only for the changing word in `<cs-word-cycle>` (its text, caret and active step) and a faint 0.10 glow in that panel's corner. About 8:1 on Night Navy. Never for links, buttons or body text.
 
 ### Neutral
 - **Abyss Navy** (navy-950): the footer floor, the darkest band.
@@ -244,6 +246,9 @@ Shipped only in the preview PIN gate, which is temporary; treat it as the provis
 - **Masthead:** sticky frosted navy bar with no logo or wordmark (removed at the user's request); right-aligned Insights link (600 0.95rem, Mist Text, white and underlined on hover) and a quiet pill button.
 - **Breadcrumb:** 600 0.875rem Mist Text links separated by a Fog Text ">" character; current page in Link Blue at 500.
 - **Contents rail:** "On this page" panel with a 3px progress track (Brand Blue to Signal Cyan fill, scaled to reading progress) and an ordered list. Entries are Fog Text 600 0.9375rem with counter numerals in sky at 0.6; hover gives a faint sky wash and white text; the current section gets a 0.1 cyan wash, white text and a cyan numeral. A "Back to top" link in Link Blue closes the panel.
+
+### Word Cycle (`<cs-word-cycle>`)
+A panel (1.5rem corners, hairline, navy glass with a faint orange glow bottom-left) holding one sentence at the Display size (800, clamp(2.25rem, 1.4rem + 3vw, 3.5rem), 1.08, -0.025em) in Ink White. Its last word is Signal Orange: typed off at half speed, then the next ending typed on with a 3px orange caret, held about 2.4s. A footer of step bars (orange when current) and an "N / M" count matches `<cs-card-cycle>`. Height is fixed to the longest ending. Pauses on hover, focus, off-screen and hidden tab; under reduced motion words swap with a fade.
 
 ### Loop Diagram (signature)
 An inline SVG figure inside the hero panel: a dashed sky track, a gradient arc (Brand Blue to Signal Cyan, 3px, round caps), four numbered nodes (dark navy fill, cyan stroke, cyan 800 numerals) with white 700 labels, and a cyan-washed core. It draws once after unlock: the arc strokes in over 1.6s, nodes fade and scale in with 0.3s stagger, then one white marker orbits. Under reduced motion it renders complete and the marker is removed.

@@ -139,6 +139,21 @@
           "oklch(94% 0.03 231.4)"
         ]
       },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Signal Orange",
+        "canonical": "oklch(75.0% 0.167 50.5)",
+        "tonalRamp": [
+          "oklch(15% 0.03 50.5)",
+          "oklch(26% 0.075 50.5)",
+          "oklch(37% 0.12 50.5)",
+          "oklch(48% 0.167 50.5)",
+          "oklch(59% 0.167 50.5)",
+          "oklch(70% 0.167 50.5)",
+          "oklch(82% 0.1 50.5)",
+          "oklch(94% 0.033 50.5)"
+        ]
+      },
       "blue": {
         "role": "primary",
         "displayName": "Brand Blue",

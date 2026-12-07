@@ -25,5 +25,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 - Real copy, sources, author/subject-matter expert, publish date.
-- Interactive tools 2–4. (Element 1 is built: `<cs-card-cycle>`, a single card that types its caption, reveals bullets one by one, then hands off to the next card; placeholder lorem content.)
+- Interactive tools 3–4. (Element 1 is built: `<cs-card-cycle>`, a single card that types its caption, reveals bullets one by one, then hands off to the next card. Element 2 is built: `<cs-word-cycle>`, a large sentence whose last word, in orange, is typed off and on in turn. Both use placeholder lorem content.)
 - Logo/wordmark: removed by user request; no brand mark in the masthead or gate for now. Footer carries no copyright line (user request).

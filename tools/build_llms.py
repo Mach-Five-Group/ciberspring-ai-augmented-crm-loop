@@ -2,7 +2,7 @@
 """Regenerate llms.txt from index.html so the two never drift.
 
 Run from anywhere:  python3 tools/build_llms.py
-(serve.command runs it automatically every time the local server starts.)
+(open-page.command runs it automatically every time it opens the page.)
 
 Format follows https://llmstxt.org: H1 title, blockquote summary, notes,
 then H2 sections of links. Everything is read from index.html:
@@ -11,7 +11,8 @@ then H2 sections of links. Everything is read from index.html:
   - sections:  each <section id> in .article-body and its <h2>
   - interactive elements: every element with data-interactive. A placeholder
                slot contributes its <h3> and <p>; a <cs-card-cycle> contributes
-               its aria-label and the caption (<h3>) of each card.
+               its aria-label and the caption (<h3>) of each card; a
+               <cs-word-cycle> contributes its sentence (<p>) and endings (<li>).
 Change BASE_URL when the article moves to its permanent home.
 """
 from html.parser import HTMLParser
@@ -50,7 +51,7 @@ class Article(HTMLParser):
             self.sections.append(self._section)
         elif "data-interactive" in a and self._slot is None:
             item = {"section": self._section[0] if self._section else "", "tag": tag,
-                    "label": a.get("aria-label") or "", "h3s": [], "p": ""}
+                    "label": a.get("aria-label") or "", "h3s": [], "p": "", "lis": []}
             self.slots.append(item)
             self._slot = (tag, item)
         elif tag == "h2" and self._section is not None and not self._section[1]:
@@ -59,6 +60,8 @@ class Article(HTMLParser):
             self._start("slot_h")
         elif tag == "p" and self._slot and not self._slot[1]["p"]:
             self._start("slot_p")
+        elif tag == "li" and self._slot and self._slot[0] == "cs-word-cycle":
+            self._start("slot_li")
         elif tag in ("p", "li") and self._slot:
             pass  # card bullets are not article paragraphs
         elif tag == "p" and self._section is not None:
@@ -77,7 +80,7 @@ class Article(HTMLParser):
             if self._in_related[0]:
                 self.related.append(self._in_related)
             self._in_related = None
-        if self._capture and tag in ("h1", "h2", "h3", "p", "span"):
+        if self._capture and tag in ("h1", "h2", "h3", "p", "span", "li"):
             text = " ".join("".join(self._buf).split())
             kind, self._capture, self._buf = self._capture, None, []
             if kind == "title": self.title = text
@@ -86,6 +89,7 @@ class Article(HTMLParser):
             elif kind == "para": self._section[2].append(text)
             elif kind == "slot_h": self.slots[-1]["h3s"].append(text)
             elif kind == "slot_p": self.slots[-1]["p"] = text
+            elif kind == "slot_li": self.slots[-1]["lis"].append(text)
             elif kind == "related": self._in_related[0] = text
 
     def handle_data(self, data):
@@ -116,7 +120,7 @@ def build():
         "",
         "A long-form Ciberspring Insights article with interactive elements, written for "
         "revenue and operations teams. Status: pre-release preview for stakeholder review; "
-        "the copy is placeholder text and the interactive elements are not built yet.",
+        "the copy is placeholder text and some interactive elements are still placeholders.",
         "",
         "## Article sections",
         "",
@@ -134,6 +138,11 @@ def build():
                 caps = ", ".join(f"\"{c}\"" for c in item["h3s"])
                 desc = ("Animated card sequence: each card types its caption, then reveals its "
                         f"bullet points one by one before the next card. Cards: {caps}.")
+            elif item["tag"] == "cs-word-cycle":
+                title = item["label"] or "Changing sentence"
+                ends = ", ".join(f"\"{w}\"" for w in item["lis"])
+                desc = (f"Animated sentence \"{item['p']} …\" whose last word is typed off and the "
+                        f"next typed on, in turn. Endings: {ends}.")
             else:
                 title = item["label"] or (item["h3s"][0] if item["h3s"] else "Interactive element")
                 desc = item["p"]
