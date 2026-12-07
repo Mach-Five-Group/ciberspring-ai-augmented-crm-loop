@@ -1,4 +1,4 @@
-# AI-Augmented CRM Loop (Ciberspring article)
+# The WebMCP-Enabled Intelligent Enterprise (Ciberspring article)
 
 Static HTML/CSS/JS, no build step. Published from the `gh-pages` branch as a PIN-gated pre-release preview. Product context: PRODUCT.md. Design system: DESIGN.md.
 

@@ -16,7 +16,7 @@ Revenue and operations teams (sales, marketing, customer success, RevOps) who li
 
 ## Product Purpose
 
-A long-form article, "AI-Augmented CRM Loop", with interactive elements embedded in the reading flow. Success: the reader leaves trusting Ciberspring's expertise in this area (thought leadership), not merely informed.
+A long-form article, "The WebMCP-Enabled Intelligent Enterprise" (Data Agency, Human-Centered AI, and the Future of Connected Enterprise Experiences), with interactive elements embedded in the reading flow. Success: the reader leaves trusting Ciberspring's expertise in this area (thought leadership), not merely informed.
 
 ## Operating Context
 

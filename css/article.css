@@ -301,6 +301,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--cyan); }
 .copy-toast:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .copy-toast { transition: none; transform: translate(-50%, 0); } }
 
+.nowrap { white-space: nowrap; }
+@media (max-width: 360px) { .nowrap { white-space: normal; } }
 .article-body p { margin: 0 0 1.35em; max-width: 37.5rem; text-wrap: pretty; }
 .opening__kicker + p::first-line { color: var(--ink); }
 

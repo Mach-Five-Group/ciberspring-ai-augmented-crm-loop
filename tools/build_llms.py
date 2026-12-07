@@ -40,6 +40,7 @@ class Article(HTMLParser):
         self.related = []   # [title, href]
         self.ldjson = []    # (id, parsed JSON-LD)
         self._capture = None
+        self._cap_tag = None
         self._buf = []
         self._section = None
         self._slot = None   # (tag, item) while inside a data-interactive element
@@ -80,6 +81,8 @@ class Article(HTMLParser):
             self._in_related = [None, a.get("href", "")]
         elif tag == "span" and self._in_related is not None and "related__title" in cls:
             self._start("related")
+        if self._capture and self._cap_tag is None:
+            self._cap_tag = tag  # a capture ends at its own closing tag, not a nested one
 
     def handle_endtag(self, tag):
         if self._slot and tag == self._slot[0]:
@@ -90,10 +93,10 @@ class Article(HTMLParser):
             if self._in_related[0]:
                 self.related.append(self._in_related)
             self._in_related = None
-        if self._capture and tag in ("h1", "h2", "h3", "p", "span", "li", "script"):
+        if self._capture and tag == self._cap_tag:
             raw = self._buf
             text = " ".join("".join(raw).split())
-            kind, self._capture, self._buf = self._capture, None, []
+            kind, self._capture, self._buf, self._cap_tag = self._capture, None, [], None
             if kind == "title": self.title = text
             elif kind == "dek": self.dek = text
             elif kind == "h2": self._section[1] = text
@@ -111,7 +114,7 @@ class Article(HTMLParser):
             self._buf.append(data)
 
     def _start(self, kind):
-        self._capture, self._buf = kind, []
+        self._capture, self._buf, self._cap_tag = kind, [], None
 
 
 def find_faq(data):
