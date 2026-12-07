@@ -10,7 +10,7 @@ Static HTML/CSS/JS, no build step. Published from the `gh-pages` branch as a PIN
 
 ## Components
 
-- `<cs-card-cycle>` (`js/cs-card-cycle.js`): interactive element 1. Cards are plain `<article><h3>caption</h3><ul><li>…</li></ul></article>` children; the component types each caption, reveals bullets one by one, holds, removes the card in reverse and moves on. Attributes: `type-speed`, `bullet-delay`, `hold` (ms). Has Pause/Play and step dots; pauses on hover, focus, off-screen and hidden tab; honours reduced motion. Every interactive element carries `data-interactive="N"` so `tools/build_llms.py` lists it.
+- `<cs-card-cycle>` (`js/cs-card-cycle.js`): interactive element 1. Cards are plain `<article><h3>caption</h3><ul><li>…</li></ul></article>` children; the component types each caption, reveals bullets one by one, holds, removes the card in reverse and moves on. Attributes: `type-speed`, `bullet-delay`, `hold` (ms). Has step dots (jump to a card, then the cycle continues); pauses on hover, focus, off-screen and hidden tab; honours reduced motion. Every interactive element carries `data-interactive="N"` so `tools/build_llms.py` lists it.
 
 ## Local preview
 

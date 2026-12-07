@@ -21,7 +21,8 @@
  *   hold         time the finished card stays up  (default 2800)
  *
  * Pauses on hover, keyboard focus, when scrolled out of view and when the
- * tab is hidden; the Pause button and step dots give the reader control.
+ * tab is hidden. The step dots jump to a card, which holds and then the
+ * cycle carries on from there.
  * With prefers-reduced-motion, whole cards are shown without typing or
  * movement and advance more slowly.
  * Styling follows the article's tokens (custom properties inherit into
@@ -29,9 +30,6 @@
  */
 (function () {
   "use strict";
-
-  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
-  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z"/></svg>';
 
   var STYLE = [
     ":host{display:block;position:relative;margin:2.5rem 0;color:var(--text,#e6eff6);font-family:inherit}",
@@ -58,7 +56,7 @@
     ".live li.out{opacity:0;transform:translateY(-.4rem);filter:blur(3px);transition-duration:.28s}",
     ".live.fade{transition:opacity .4s ease-out}",
     ".live.fade.gone{opacity:0}",
-    ".controls{display:flex;align-items:center;justify-content:space-between;gap:1rem;",
+    ".controls{display:flex;align-items:center;gap:1rem;",
     "padding:.75rem clamp(1.5rem,4vw,2.5rem);border-top:1px solid rgb(121 176 221/.12)}",
     ".nav{display:flex;align-items:center;gap:.9rem}",
     ".steps{display:flex;gap:.25rem;list-style:none;margin:0;padding:0}",
@@ -70,12 +68,6 @@
     ".step[aria-current=true]:hover span{background:var(--cyan,#0dc0ff)}",
     ".count{font-size:.8125rem;font-weight:600;color:var(--text-muted,#a9c3d8);font-variant-numeric:tabular-nums;white-space:nowrap}",
     "@media (max-width:360px){.nav{gap:.5rem}.step span{width:1.25rem}.step[aria-current=true] span{width:1.75rem}}",
-    ".toggle{appearance:none;display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;",
-    "border-radius:999px;border:1px solid rgb(121 176 221/.35);background:rgb(5 15 29/.6);color:var(--ink,#fff);",
-    "font:inherit;font-size:.8125rem;font-weight:700;line-height:1.2;cursor:pointer;",
-    "transition:border-color .2s cubic-bezier(.16,1,.3,1),background-color .2s cubic-bezier(.16,1,.3,1)}",
-    ".toggle:hover{border-color:var(--cyan,#0dc0ff);background:rgb(13 192 255/.1)}",
-    ".toggle svg{width:.9em;height:.9em}",
     "button:focus-visible{outline:2px solid var(--cyan,#0dc0ff);outline-offset:3px}",
     ".sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}",
     "@media (prefers-reduced-motion:reduce){.live li,.live li.out{transition:none;filter:none;transform:none}.caret{display:none}}"
@@ -96,8 +88,7 @@
       this._run = 0;
       this._index = 0;
       this._waiters = [];
-      this._why = { user: false, hover: false, focus: false, offscreen: true, hidden: false };
-      this._static = false; // a card was shown whole (reduced motion or manual pick)
+      this._why = { hover: false, focus: false, offscreen: true, hidden: false };
     }
 
     connectedCallback() {
@@ -145,7 +136,6 @@
           "</div>" +
           '<div class="controls">' +
             '<div class="nav"><ol class="steps">' + steps + '</ol><span class="count" aria-hidden="true"></span></div>' +
-            '<button class="toggle" type="button"></button>' +
           "</div>" +
           '<div class="sr"><slot></slot></div>' +
         "</div>";
@@ -153,15 +143,8 @@
       this._live = root.querySelector(".live");
       this._count = root.querySelector(".count");
       this._stepBtns = Array.prototype.slice.call(root.querySelectorAll(".step"));
-      this._toggle = root.querySelector(".toggle");
 
       var self = this;
-      this._toggle.addEventListener("click", function () {
-        self._why.user = !self._why.user;
-        self._renderToggle();
-        if (!self._why.user && self._static) self._start(true);
-        else self._update();
-      });
       this._stepBtns.forEach(function (btn, i) {
         btn.addEventListener("click", function () { self._goto(i); });
       });
@@ -175,7 +158,6 @@
       });
       this._onVis = function () { self._why.hidden = document.hidden; self._update(); };
 
-      this._renderToggle();
       this._built = true;
       return true;
     }
@@ -196,7 +178,7 @@
 
     get _paused() {
       var w = this._why;
-      return w.user || w.hover || w.focus || w.offscreen || w.hidden;
+      return w.hover || w.focus || w.offscreen || w.hidden;
     }
 
     _update() {
@@ -204,12 +186,6 @@
       var waiters = this._waiters;
       this._waiters = [];
       waiters.forEach(function (r) { r(); });
-    }
-
-    _renderToggle() {
-      var paused = this._why.user;
-      this._toggle.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + "<span>" + (paused ? "Play" : "Pause") + "</span>";
-      this._toggle.setAttribute("aria-label", (paused ? "Play" : "Pause") + " card animation");
     }
 
     // Wait `ms` of running time; resolves false if this run was cancelled.
@@ -232,13 +208,11 @@
       this._loop(run, fromHold);
     }
 
+    // Show card i whole, then hold and carry on cycling from it.
     _goto(i) {
-      this._run++;
-      this._why.user = true;
-      this._renderToggle();
       this._index = i;
       this._renderCard(i, true);
-      this._static = true;
+      this._start(true);
     }
 
     async _loop(run, fromHold) {
@@ -254,7 +228,6 @@
           } else if (!(await this._typeIn(this._index, run))) return;
         }
         skipShow = false;
-        this._static = false;
         if (!(await this._hold(reduce ? Math.max(hold * 2, 6000) : hold, run))) return;
         if (!(await this._removeOut(run, reduce))) return;
         this._index = (this._index + 1) % n;

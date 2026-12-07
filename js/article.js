@@ -40,6 +40,78 @@
   window.addEventListener("resize", onScroll);
   update();
 
+  // Section headings: the heading text links to its section, and a link
+  // button beside it copies the section's URL to the clipboard.
+  var ICON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var status = document.createElement("div");
+  status.className = "copy-toast";
+  status.setAttribute("role", "status");
+  document.body.appendChild(status);
+  var toastTimer;
+
+  function sectionUrl(id) { return location.href.split("#")[0] + "#" + id; }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { /* fall through */ }
+      ta.remove();
+      if (ok) resolve(); else reject(new Error("copy failed"));
+    });
+  }
+
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    status.textContent = msg;
+    status.classList.add("is-on");
+    toastTimer = setTimeout(function () { status.classList.remove("is-on"); }, 2200);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".article-body section[id] > h2"), function (h) {
+    var id = h.parentNode.id;
+    var label = h.textContent.replace(/\s+/g, " ").trim();
+    var link = document.createElement("a");
+    link.className = "heading-link";
+    link.href = "#" + id;
+    while (h.firstChild) link.appendChild(h.firstChild);
+    h.appendChild(link);
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "heading-copy";
+    btn.setAttribute("aria-label", "Copy link to section: " + label);
+    btn.innerHTML = ICON_LINK;
+    h.appendChild(btn);
+    h.classList.add("has-anchor");
+
+    btn.addEventListener("click", function () {
+      var url = sectionUrl(id);
+      if (history.replaceState) history.replaceState(null, "", "#" + id);
+      copyText(url).then(function () {
+        btn.innerHTML = ICON_CHECK;
+        btn.classList.add("is-copied");
+        toast("Link copied");
+        setTimeout(function () { btn.innerHTML = ICON_LINK; btn.classList.remove("is-copied"); }, 1800);
+      }, function () {
+        toast("Couldn't copy. The link is in the address bar.");
+      });
+    });
+  });
+
+  // A shared link lands on the PIN gate; jump to its section once unlocked.
+  function jumpToHash() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: "instant" });
+  }
+
   // Loop diagram: draw once, then orbit the marker three times.
   var loop = document.querySelector(".loop");
   function playLoop() {
@@ -59,8 +131,9 @@
     });
   }
   if (document.documentElement.classList.contains("pin-locked")) {
-    document.addEventListener("pingate:unlock", playLoop, { once: true });
+    document.addEventListener("pingate:unlock", function () { jumpToHash(); playLoop(); }, { once: true });
   } else {
     playLoop();
+    if (location.hash) window.addEventListener("load", jumpToHash, { once: true });
   }
 })();
