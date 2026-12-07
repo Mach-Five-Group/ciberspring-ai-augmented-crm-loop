@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="pin-locked" data-mcs-theme="dark">
+<html lang="en" class="pin-locked">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,8 @@
   <script src="js/cs-card-cycle.js" defer></script>
   <script src="js/cs-word-cycle.js" defer></script>
   <script src="js/cs-faq-cycle.js" defer></script>
-  <script type="module" src="vendor/machvive-chat-syncopation-ai@1.0.1/index.js"></script>
+  <script type="module" src="vendor/machvive-webmcp-ai@7.0.2/src/wc/machvive-webmcp-products/machvive-webmcp-products.js"></script>
+  <script type="module" src="vendor/machvive-webmcp-ai@7.0.2/src/wc/machvive-webmcp-inspect/machvive-webmcp-inspect.js"></script>
   <!-- FAQ: the single source for <cs-faq-cycle> and for search engines. Placeholder copy; replace the questions and answers before launch. -->
   <script type="application/ld+json" id="faq-data">
   {
@@ -65,13 +66,15 @@
         ],
         "@id": "https://www.npmjs.com/package/@machfivetechchicago/machvive-chat-syncopation-ai#product",
         "name": "@machfivetechchicago/machvive-chat-syncopation-ai",
+        "sku": "@machfivetechchicago/machvive-chat-syncopation-ai",
         "description": "Dependency-free web components for prototyping complex chat interactions — engagement, low cognitive load, and user agency over their own data.",
         "url": "https://www.npmjs.com/package/@machfivetechchicago/machvive-chat-syncopation-ai",
         "sameAs": [
           "https://github.com/Mach-Five-Group/machvive-chat-syncopation-ai"
         ],
         "brand": {
-          "@id": "https://github.com/Mach-Five-Group#org"
+          "@type": "Brand",
+          "name": "MachFiveTech Chicago"
         },
         "manufacturer": {
           "@id": "https://github.com/Mach-Five-Group#org"
@@ -96,13 +99,15 @@
         ],
         "@id": "https://www.npmjs.com/package/@machfivetechchicago/machvive-neodigm55-ux#product",
         "name": "@machfivetechchicago/machvive-neodigm55-ux",
+        "sku": "@machfivetechchicago/machvive-neodigm55-ux",
         "description": "Neodigm 55 as dependency-free Web Components — a page-level choreographer that moves colour and attention across every themed element, plus the components it conducts.",
         "url": "https://www.npmjs.com/package/@machfivetechchicago/machvive-neodigm55-ux",
         "sameAs": [
           "https://github.com/Mach-Five-Group/machvive-neodigm55-ux"
         ],
         "brand": {
-          "@id": "https://github.com/Mach-Five-Group#org"
+          "@type": "Brand",
+          "name": "MachFiveTech Chicago"
         },
         "manufacturer": {
           "@id": "https://github.com/Mach-Five-Group#org"
@@ -127,13 +132,15 @@
         ],
         "@id": "https://www.npmjs.com/package/@machfivetechchicago/machvive-webmcp-ai#product",
         "name": "@machfivetechchicago/machvive-webmcp-ai",
+        "sku": "@machfivetechchicago/machvive-webmcp-ai",
         "description": "I don't want to use your product's agent; I want my agent to be able to use your product.",
         "url": "https://www.npmjs.com/package/@machfivetechchicago/machvive-webmcp-ai",
         "sameAs": [
           "https://github.com/Mach-Five-Group/machvive-webmcp-ai"
         ],
         "brand": {
-          "@id": "https://github.com/Mach-Five-Group#org"
+          "@type": "Brand",
+          "name": "MachFiveTech Chicago"
         },
         "manufacturer": {
           "@id": "https://github.com/Mach-Five-Group#org"
@@ -343,16 +350,12 @@
           <p>Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod in, pharetra a, ultricies in, diam. Sed arcu. Cras consequat. Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue.</p>
           <p>Nam convallis pellentesque nisl. Integer malesuada commodo nulla. Quisque libero lacus, varius et, euismod et, commodo at, libero. Nulla facilisi. Suspendisse potenti. Sed lectus nibh, ultrices a, rhoncus eget.</p>
           <p>Cras ornare tristique elit. Vivamus vestibulum nulla nec ante. Praesent placerat risus quis eros. Fusce pellentesque suscipit nibh. Integer vitae libero ac risus egestas placerat. Vestibulum commodo felis quis tortor.</p>
-          <figure class="chat-demo" data-interactive="4" aria-label="Chat surface demo, with its live bus inspector">
-            <machvive-chat-syncopation-services id="chat" transport="echo" data-chat-state="enabled">
-              <machvive-chat-syncopation>
-                <machvive-chat-syncopation-nudge suggestions="What is Data Agency?|Where does WebMCP fit in?|Summarize this article"></machvive-chat-syncopation-nudge>
-                <machvive-chat-syncopation-canvas></machvive-chat-syncopation-canvas>
-                <machvive-chat-syncopation-prompt slot="footer" placeholder="Ask about this article"></machvive-chat-syncopation-prompt>
-              </machvive-chat-syncopation>
-              <machvive-chat-syncopation-inspector limit="200"></machvive-chat-syncopation-inspector>
-            </machvive-chat-syncopation-services>
-            <figcaption><p>Demo surface built from Machvive Chat Syncopation web components. It runs the echo transport, so replies repeat what you type: no model is connected and nothing leaves your browser. The inspector below it shows the components' bus traffic as it happens.</p></figcaption>
+          <figure class="webmcp-demo" data-interactive="4" aria-label="WebMCP tools on this page">
+            <div class="webmcp-demo__panel">
+              <machvive-webmcp-products></machvive-webmcp-products>
+              <button type="button" class="btn webmcp-demo__open" data-open-inspector aria-controls="webmcp-inspector">Open the WebMCP inspector</button>
+            </div>
+            <figcaption><p>This page publishes its open-source package data to AI agents as WebMCP tools: search_products, get_product and list_product_facets. They read the Product JSON-LD in the page and are read-only. The WebMCP inspector, docked in the corner of the screen, lists them and runs them.</p></figcaption>
           </figure>
           <p>Ut aliquam sollicitudin leo. Cras iaculis ultricies nulla. Donec quis dui at dolor tempor interdum. Vivamus molestie gravida turpis. Fusce lobortis lorem at ipsum semper sagittis. Nam convallis pellentesque nisl.</p>
           <p>Integer malesuada commodo nulla. Mauris eleifend leo quis est ultricies, a facilisis orci fermentum. Sed lacinia, urna non tincidunt mattis, tortor neque adipiscing diam, a cursus ipsum ante quis turpis.</p>
@@ -384,5 +387,6 @@
       </p>
     </div>
   </footer>
+  <machvive-webmcp-inspect id="webmcp-inspector" floating position="bottom-right" theme="dark" aria-label="WebMCP inspector"></machvive-webmcp-inspect>
 </body>
 </html>

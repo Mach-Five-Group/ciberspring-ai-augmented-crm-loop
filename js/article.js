@@ -126,6 +126,15 @@
     });
   });
 
+  // WebMCP demo: the button opens the floating inspector docked in the corner.
+  var inspector = document.getElementById("webmcp-inspector");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open-inspector]"), function (btn) {
+    if (!inspector) { btn.hidden = true; return; }
+    btn.addEventListener("click", function () {
+      customElements.whenDefined("machvive-webmcp-inspect").then(function () { inspector.show(); });
+    });
+  });
+
   // A shared link lands on the PIN gate; jump to its section once unlocked.
   function jumpToHash() {
     var target = location.hash && document.getElementById(location.hash.slice(1));

@@ -1,0 +1,82 @@
+{
+  "name": "@machfivetechchicago/machvive-webmcp-ai",
+  "version": "7.0.2",
+  "description": "I don't want to use your product's agent; I want my agent to be able to use your product.",
+  "keywords": [
+    "WebMCP",
+    "MCP",
+    "AI",
+    "Agent",
+    "Web",
+    "Component"
+  ],
+  "homepage": "https://github.com/Mach-Five-Group/machvive-webmcp-ai#readme",
+  "bugs": {
+    "url": "https://github.com/Mach-Five-Group/machvive-webmcp-ai/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mach-Five-Group/machvive-webmcp-ai.git"
+  },
+  "license": "Apache-2.0",
+  "author": "MachFiveTech Chicago",
+  "type": "module",
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./lorum-ipsum": {
+      "types": "./src/wc/machvive-lorum-ipsum/machvive-lorum-ipsum.d.ts",
+      "default": "./src/wc/machvive-lorum-ipsum/machvive-lorum-ipsum.js"
+    },
+    "./webmcp-polyfill": {
+      "types": "./src/wc/machvive-webmcp-polyfill/machvive-webmcp-polyfill.d.ts",
+      "default": "./src/wc/machvive-webmcp-polyfill/machvive-webmcp-polyfill.js"
+    },
+    "./webmcp-inspect": {
+      "types": "./src/wc/machvive-webmcp-inspect/machvive-webmcp-inspect.d.ts",
+      "default": "./src/wc/machvive-webmcp-inspect/machvive-webmcp-inspect.js"
+    },
+    "./webmcp-products": {
+      "types": "./src/wc/machvive-webmcp-products/machvive-webmcp-products.d.ts",
+      "default": "./src/wc/machvive-webmcp-products/machvive-webmcp-products.js"
+    },
+    "./jsonld": {
+      "types": "./src/wc/machvive-webmcp-products/jsonld.d.ts",
+      "default": "./src/wc/machvive-webmcp-products/jsonld.js"
+    },
+    "./webmcp-analytics": {
+      "types": "./src/wc/machvive-webmcp-analytics/machvive-webmcp-analytics.d.ts",
+      "default": "./src/wc/machvive-webmcp-analytics/machvive-webmcp-analytics.js"
+    },
+    "./m5t-magnet": {
+      "types": "./src/wc/machvive-m5t-magnet/machvive-m5t-magnet.d.ts",
+      "default": "./src/wc/machvive-m5t-magnet/machvive-m5t-magnet.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test --import ./test/setup.js \"test/*.test.js\"",
+    "test:watch": "node --test --watch --import ./test/setup.js \"test/*.test.js\"",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^29.1.1"
+  }
+}

@@ -369,34 +369,36 @@ cs-word-cycle:not(:defined) li { color: var(--orange); font-size: 1.25rem; font-
 /* <cs-faq-cycle> takes its content from the FAQ JSON-LD, so there is nothing to show without JS */
 cs-faq-cycle:not(:defined) { display: none; }
 
-/* Interactive element 4: Machvive Chat Syncopation demo, themed to the article */
-.chat-demo {
-  margin: 2.5rem 0; display: grid; gap: 1rem;
-  --mcs-fg: var(--text);
-  --mcs-muted: var(--text-muted);
-  --mcs-bg: var(--navy-900);
-  --mcs-surface: var(--navy-850);
-  --mcs-user-bg: var(--navy-700);
-  --mcs-assistant-bg: var(--navy-800);
-  --mcs-border: rgb(121 176 221 / 0.22);
-  --mcs-accent: var(--cyan);
-  --mcs-accent-fg: var(--navy-950);
-  --mcs-danger: #ff8a8a;
-  --mcs-radius: 0.75rem;
-  --mcs-font: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --mcs-scroll-track: var(--navy-850);
-  --mcs-scroll-thumb: rgb(121 176 221 / 0.35);
-  --mcs-scroll-thumb-hover: rgb(121 176 221 / 0.55);
-  --mcs-height: 26rem;
-  --mcs-inspector-height: 14rem;
+/* Interactive element 4: WebMCP tools. <machvive-webmcp-products> reads the
+   page's Product JSON-LD; the floating <machvive-webmcp-inspect> lists and runs
+   the tools. Their --mv-* tokens inherit into the shadow roots. */
+machvive-webmcp-products,
+machvive-webmcp-inspect {
+  --mv-fg: var(--text);
+  --mv-muted: var(--text-muted);
+  --mv-faint: var(--text-muted);
+  --mv-bg: var(--navy-900);
+  --mv-surface: var(--navy-850);
+  --mv-input-bg: var(--navy-950);
+  --mv-border: rgb(121 176 221 / 0.22);
+  --mv-border-soft: rgb(121 176 221 / 0.12);
+  --mv-control-border: rgb(121 176 221 / 0.35);
+  --mv-hover: var(--navy-800);
+  --mv-selected: rgb(13 192 255 / 0.14);
+  --mv-accent: var(--cyan);
+  --mv-accent-fg: var(--navy-950);
+  --mv-shadow: rgb(0 0 0 / 0.55);
 }
-.chat-demo machvive-chat-syncopation-services { display: grid; gap: 1rem; }
-.chat-demo machvive-chat-syncopation,
-.chat-demo machvive-chat-syncopation-inspector {
-  /* The components draw their own border, fill and layout; the page only sets the panel corner and lift. */
-  border-radius: var(--radius-lg); box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
+.webmcp-demo { margin: 2.5rem 0; display: grid; gap: 1rem; }
+.webmcp-demo__panel {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius-lg); border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgb(13 192 255 / 0.05), rgb(5 15 29 / 0.6));
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.8);
 }
-.chat-demo figcaption p { margin: 0; max-width: 37.5rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); }
+.webmcp-demo__panel machvive-webmcp-products { font-family: inherit; font-size: 1.125rem; }
+.webmcp-demo figcaption p { margin: 0; max-width: 37.5rem; font-size: 0.8125rem; line-height: 1.5; color: var(--text-muted); }
 
 /* Close */
 .article-end {
@@ -523,7 +525,7 @@ cs-faq-cycle:not(:defined) { display: none; }
 }
 
 @media print {
-  .masthead, .rail, .skip-link, .site-footer, .interactive-slot, .heading-copy, .copy-toast, .copy-link { display: none; }
+  .masthead, .rail, .skip-link, .site-footer, .interactive-slot, .heading-copy, .copy-toast, .copy-link, machvive-webmcp-inspect, .webmcp-demo__open { display: none; }
   body { background: #fff; color: #111; }
   .article-title, .article-body h2 { color: #000; }
 }
